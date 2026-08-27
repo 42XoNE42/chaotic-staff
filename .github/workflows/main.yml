@@ -12,10 +12,10 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
-    - name: Setup Gradle
-      uses: gradle/gradle-build-action@v2
+    - name: Install Gradle Wrapper
+      run: gradle wrapper --gradle-version 8.0
     - name: Build Mod File
-      run: chmod +x gradlew && ./gradlew build || true
+      run: chmod +x gradlew && ./gradlew build --no-daemon || true
     - name: Save Jar File
       uses: actions/upload-artifact@v3
       with:
